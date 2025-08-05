@@ -1,0 +1,55 @@
+                                                              WELCOME DEVLOPERS TO MY ENGINE
+                                                              ==============================
+
+This is a Small Experimental Engine that uses Server (Made using Node.js) and Client (Made using Python + Libraries like "Requests" and "Ursina Engine"), And a Great thing: - It is also Multiplayer because it use Node.js to connect with the Port (http://localhost:3000) in the Localhost (Not Online)
+
+1) WORKING:
+Multiplayer System Overview
+This system enables real-time position sharing between multiple players in a 3D environment. It consists of two main components:
+- A Node.js server (Server.js) that handles position updates and broadcasts.
+- A Python client (Client.py) built with the Ursina game engine that renders the world and communicates with the server.
+
+Server.js — Central Position Registry
+Purpose
+Acts as a lightweight HTTP server that stores and serves player positions based on their IP addresses.
+Functionality
+- Player Storage:
+Maintains a players object where each key is an IP address and the value is the player's position and timestamp.
+- POST Requests:
+When a client sends a POST request with JSON data {x, y, z}, the server:
+- Extracts the sender's IP address.
+- Updates the players object with the new position and timestamp.
+- Responds with a confirmation message.
+- GET Requests:
+When a client sends a GET request:
+- The server returns a JSON object containing all players' positions (excluding timestamps).
+- This allows clients to render other players in the world.
+- Error Handling:
+- Invalid JSON results in a 400 response.
+- Unsupported HTTP methods result in a 405 response.
+
+Client.py — Player Interface and World Renderer
+Purpose
+Provides a 3D environment where the local player can move and see other players in real time.
+Functionality
+- IP Identification:
+Uses a socket connection to determine the local IP address, which serves as a unique identifier for the player.
+- Player Movement:
+Uses Ursina's "FirstPersonController" for movement. Gravity is disabled for free movement.
+- World Setup:
+- A skybox and a large green ground plane are rendered.
+- Other players are represented as red cubes.
+- Networking Threads:
+- "update_position":
+Sends the local player's position to the server every second via a POST request.
+- "fetch_players":
+Retrieves all other players' positions via a GET request and updates their corresponding entities in the scene.
+- Input Handling:
+Pressing the Escape key toggles mouse lock and visibility, allowing the player to switch between gameplay and cursor control.
+
+Data Flow Summary
+- Each client sends its position to the server every second.
+- The server stores the position keyed by the client's IP.
+- Each client fetches all other players' positions every second.
+- The client updates or creates entities to represent other players.
+
